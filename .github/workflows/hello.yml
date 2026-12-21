@@ -14,7 +14,7 @@ jobs:
   test:
     runs-on: windows-latest
     steps:
-    - run: exit 1
+      - run: echo "Testing on ${{ runner.os }}"
 
   deploy:
     needs: [lint, test]

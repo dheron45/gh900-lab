@@ -6,14 +6,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  greet:
+  lint:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the repo
-        uses: actions/checkout@v4
+      - run: echo "Linting on ${{ runner.os }}"
 
-      - name: Say hello
-        run: echo "Hello from ${{ github.actor }}, triggered by ${{ github.event_name }}"
+  test:
+    runs-on: windows-latest
+    steps:
+      - run: echo "Testing on ${{ runner.os }}"
 
-      - name: List the repo files
-        run: ls -la
+  deploy:
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Deploying, because lint and test both passed"

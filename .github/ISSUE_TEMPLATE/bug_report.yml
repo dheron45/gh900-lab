@@ -1,6 +1,6 @@
 name: Bug report
 description: Report something that isn't working 
-lables: ["bug"]
+labels: ["bug"]
 body:
 - type: textarea
   id: steps
@@ -8,7 +8,7 @@ body:
     label: Steps to reproduce
   validations: 
     required: true
--type: dropdown
+- type: dropdown
   id: browser
   attributes:
     label: Browser

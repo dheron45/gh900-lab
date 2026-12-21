@@ -13,3 +13,5 @@ body:
   attributes:
     label: Browser
     options: [Edge, Chrome, Firefox, Safari]
+  validations:
+    required: true
